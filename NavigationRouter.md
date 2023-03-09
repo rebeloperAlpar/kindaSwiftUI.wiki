@@ -3,6 +3,8 @@
 This document explores how to use NavigationRouter.
 If you want to jump right into the code you can find the [the demo project here](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter).
 
+***
+
 # Create the `Destination` enum
 
 With NavigationRouter your destinations live in one single place: an `enum`.
