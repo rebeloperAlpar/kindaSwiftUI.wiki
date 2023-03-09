@@ -89,6 +89,7 @@ Next you want to add the corresponding `init` for the `modalValue`. For each ind
 ```
 enum Destination: RouterDestination {
     ...
+
     init?(modalValue: ModalValue) {
         switch modalValue.index {
         case 0: self = .croissant
