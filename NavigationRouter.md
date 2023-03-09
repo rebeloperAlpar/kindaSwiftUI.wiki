@@ -13,6 +13,9 @@ With NavigationRouter your destinations live in one single place: an `enum`.
 The very first thing you want to do is create an enum with all the destination views you can think of. Don't worry if you don't add all right now. This enum can be easily expanded.
 
 ```
+import SwiftUI
+import kindaSwiftUI
+
 enum Destination {
     case croissant
     case pizza
@@ -76,6 +79,7 @@ enum Destination: RouterDestination {
 ```
 
 > For the `defaultView` add `-1`
+
 > If your destination has a `dependency` move it into the `ModalValue`
 
 ### 2. Add the `init` for the `modalValue`
@@ -97,6 +101,7 @@ enum Destination: RouterDestination {
 ```
 
 > Unwrap the dependency type
+
 > Set the `defaultView` for the `default` case
 
 ### 3. Add your `View`s
@@ -124,4 +129,55 @@ enum Destination: RouterDestination {
 ```
 
 > Move the `dependency` into the view
+
 > Set an `EmptyView()` for the `defaultView` case
+
+Your file should look like this:
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+enum Destination: RouterDestination {
+    case defaultView
+    
+    case croissant
+    case pizza
+    case fruit(dependency: String)
+    
+    var modalValue: ModalValue {
+        switch self {
+        case .defaultView: return ModalValue(index: -1)
+        case .croissant: return ModalValue(index: 0)
+        case .pizza: return ModalValue(index: 1)
+        case .fruit(let dependency): return ModalValue(index: 2, dependency: dependency)
+        }
+    }
+    
+    init?(modalValue: ModalValue) {
+        switch modalValue.index {
+        case 0: self = .croissant
+        case 1: self = .pizza
+        case 2: self = .fruit(dependency: modalValue.dependency as? String ?? "")
+        default: self = .defaultView
+        }
+    }
+    
+    var body: some View {
+        switch self {
+        case .defaultView:
+            EmptyView()
+            
+        case .croissant:
+            CroissantView()
+        case .pizza:
+            PizzaView()
+        case .fruit(let title):
+            FruitView(title: title)
+        }
+    }
+}
+```
+
+***
+
