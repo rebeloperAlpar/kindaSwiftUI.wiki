@@ -181,3 +181,71 @@ enum Destination: RouterDestination {
 
 ***
 
+# Create a `RouterStack`
+
+After you create your `Destination` enum you want to create a `RouterStack`. There are 3 types of `RouterStack`s. For simplicity sake let's start with the one that does not have any tabs. Add `RouterStack<Destination>(root: .croissant)` to your `ContentView`. In this case we have chosen the `.croissant` to be our root view.
+
+> The `<Destination>` is the `enum` you set up and you need to provide it in order for `NavigationRouter` to know your destinations.
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        RouterStack<Destination>(root: .croissant)
+    }
+}
+```
+
+# How to navigate
+
+After all this setup it's finally time to navigate. Add `@EnvironmentObject private var router: Router<Destination>` to all of your views where you want to navigate.
+
+Using the `router` we can do al sorts of navigation actions. You may choose between the `synchronous` or `async` versions of these calls. In this example we're going to use the `synchronous`.
+
+## Push a view
+
+Let's say we want to push the `PizzaView` when we tap on a button inside the `CroissantView`. Simply use `router.push(.pizza)`
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct CroissantView: View {
+    
+    @EnvironmentObject private var router: Router<Destination>
+    
+    var body: some View {
+        List {
+            Button("Push 🍕") {
+                router.push(.pizza)
+            }
+        }
+        .navigationTitle("🥐")
+    }
+}
+```
+
+## Pop a view
+
+Popping the currently presented view is as simple as `router.pop()`
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct PizzaView: View {
+    
+    @EnvironmentObject private var router: Router<Destination>
+    
+    var body: some View {
+        List {
+            Button("Pop") {
+                router.pop()
+            }
+        }
+        .navigationTitle("🍕")
+    }
+}
+```
