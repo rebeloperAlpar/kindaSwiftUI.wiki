@@ -222,6 +222,10 @@ struct CroissantView: View {
             Button("Push 🍕") {
                 router.push(.pizza)
             }
+            
+            Button("Push 🍒") {
+                router.push(.fruit(dependency: "🍒"))
+            }
         }
         .navigationTitle("🥐")
     }
@@ -230,7 +234,13 @@ struct CroissantView: View {
 
 ## Pop a view
 
-Popping the currently presented view is as simple as `router.pop()`
+Popping the currently presented view is as simple as
+
+```
+router.pop()
+```
+
+The `PizzaView` and `FruitView` should look like this now.
 
 ```
 import SwiftUI
@@ -247,6 +257,27 @@ struct PizzaView: View {
             }
         }
         .navigationTitle("🍕")
+    }
+}
+```
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct FruitView: View {
+    
+    @EnvironmentObject private var router: Router<Destination>
+    
+    var title: String
+    
+    var body: some View {
+        List {
+            Button("Pop") {
+                router.pop()
+            }
+        }
+        .navigationTitle(title)
     }
 }
 ```
