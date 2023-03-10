@@ -203,7 +203,7 @@ struct ContentView: View {
 
 After all this setup it's finally time to navigate. Add `@EnvironmentObject private var router: Router<Destination>` to all of your views where you want to navigate.
 
-Using the `router` we can do al sorts of navigation actions. You may choose between the `synchronous` or `async` versions of these calls. In this example we're going to use the `synchronous`.
+Using the `router` we can do all sorts of navigation actions: `push`, `present` and `pop`. You may choose between the `synchronous` or `async` versions of these calls. In this example we're going to use the `synchronous`.
 
 ## Push a view
 
