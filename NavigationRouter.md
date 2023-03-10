@@ -298,8 +298,33 @@ Button("Present 🍕") {
 
 > `presentationDetents`, `presentationDragIndicatorVisibility` and the `onDismiss` callback are optional
 
-1. You present your sheet
+2. You present your sheet
 
 ```
 router.present(.pizza)
 ```
+
+## Present a full screen cover
+
+Presenting a sheet is a two step process:
+1. You set up your full screen cover
+
+```
+Button("Present 🍕") {
+    
+}
+.fullScreenCover(for: Destination.pizza) {
+    print("🍕 dismissed")
+}
+```
+
+> The `onDismiss` callback is optional
+
+2. You present your sheet
+
+```
+router.present(.pizza)
+```
+
+> Presenting a view in multiple types of modals requires the creation of different `Destination`s. While the destination `View` remains the same the `case` has to be unique. For a hands on example please see `honeyViewSheet`/`honeyViewFullScreenCover` or `fruitsViewSheet(dependency: String)`/`fruitsViewFullScreenCoverFromHoneyView(dependency: String)`. These last ones use dependency injection.
+
