@@ -518,4 +518,137 @@ public enum Tab: RouterTab {
 #endif
 ```
 
+The second (and last) step is creating a `TabRouterStack`. Add this to your `ContentView`'s body:
+
+```
+TabRouterStack<Destination, Tab>([
+    .init(.croissant, tab: .item(systemImage: "1.circle", title: "Croissant")),
+    .init(.pizza, tab: .item(systemImage: "2.circle", title: "Pizza"))
+])
+```
+
+Your `ContentView` should look like this:
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct ContentView: View {
+    
+    @StateObject private var modalDependencyLinker = ModalDependencyLinker()
+    
+    var body: some View {
+        TabRouterStack<Destination, Tab>([
+            .init(.croissant, tab: .item(systemImage: "1.circle", title: "Croissant")),
+            .init(.pizza, tab: .item(systemImage: "2.circle", title: "Pizza"))
+        ])
+        .environmentObject(modalDependencyLinker)
+    }
+}
+```
+
+> Note: Using the `ModalDependencyLinker` is only required if you're injecting dependency int a model at some point in your navigation.
+
 ## CustomTabRouterStack
+
+You may choose to use a custom tab view. The steps are nearly the same as with setting up `TabRouterStack`.
+
+First create a `CustomTab` that adheres to the `RouterTab` protocol.
+
+```
+#if os(iOS) || os(watchOS)
+public enum CustomTab: RouterTab {
+    
+    case item(systemImage: String, title: String)
+    
+    public var body: some View {
+        switch self {
+        case .item(let systemImage, let title):
+            tabItem(systemImage: systemImage, title: title)
+        }
+    }
+    
+    @ViewBuilder
+    func tabItem(systemImage: String, title: String) -> some View {
+        HStack {
+            Image(systemName: systemImage)
+                .imageScale(.large)
+#if !os(watchOS)
+            Text(title).bold()
+#endif
+        }
+        .foregroundColor(.white)
+        .padding(6)
+        .background(content: {
+            Color.orange
+                .cornerRadius(8)
+        })
+        .padding(6)
+    }
+}
+#endif
+```
+
+Next we need to create the `CustomUnselectedTab`. This will adhere to the `RouterUnselectedTab` protocol:
+
+```
+#if os(iOS) || os(watchOS)
+public enum CustomUnselectedTab: RouterUnselectedTab {
+    
+    case item(systemImage: String, title: String)
+    
+    public var body: some View {
+        switch self {
+        case .item(let systemImage, let title):
+            tabItem(systemImage: systemImage, title: title)
+        }
+    }
+    
+    @ViewBuilder
+    func tabItem(systemImage: String, title: String) -> some View {
+        HStack {
+            Image(systemName: systemImage)
+                .imageScale(.large)
+#if !os(watchOS)
+            Text(title)
+#endif
+        }
+        .foregroundColor(.gray)
+        .padding(12)
+    }
+}
+#endif
+```
+
+Finally, let's add the `CustomTabRouterStack` to the `ContentView`
+
+```
+CustomTabRouterStack<Destination, CustomTab, CustomUnselectedTab>([
+    .init(.croissant, tab: .item(systemImage: "1.circle.fill", title: "Croissant"), unselectedTab: .item(systemImage: "1.circle", title: "Croissant")),
+    .init(.pizza, tab: .item(systemImage: "2.circle.fill", title: "Pizza"), unselectedTab: .item(systemImage: "2.circle", title: "Pizza"))
+], tabSelection: 1)
+```
+
+> You can select the tab index that should be shown on both `TabRouterStack` and `CustomTabRouterStack` in the `tabSelection`
+
+Your `ContentView` should look like this:
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct ContentView: View {
+    
+    @StateObject private var modalDependencyLinker = ModalDependencyLinker()
+    
+    var body: some View {
+        CustomTabRouterStack<Destination, CustomTab, CustomUnselectedTab>([
+            .init(.croissant, tab: .item(systemImage: "1.circle.fill", title: "Croissant"), unselectedTab: .item(systemImage: "1.circle", title: "Croissant")),
+            .init(.pizza, tab: .item(systemImage: "2.circle.fill", title: "Pizza"), unselectedTab: .item(systemImage: "2.circle", title: "Pizza"))
+], tabSelection: 1)
+        .environmentObject(modalDependencyLinker)
+    }
+}
+```
+
+> Note: Using the `ModalDependencyLinker` is only required if you're injecting dependency int a model at some point in your navigation.
