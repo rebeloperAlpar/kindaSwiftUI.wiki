@@ -326,5 +326,5 @@ Button("Present 🍕") {
 router.present(.pizza)
 ```
 
-> Presenting a view in multiple types of modals requires the creation of different `Destination`s. While the destination `View` remains the same the `case` has to be unique. For a hands on example please see `honeyViewSheet`/`honeyViewFullScreenCover` or `fruitsViewSheet(dependency: String)`/`fruitsViewFullScreenCoverFromHoneyView(dependency: String)`. These last ones use dependency injection.
+> Presenting a view in multiple types of modals requires the creation of different `Destination`s. While the destination `View` remains the same the `case` has to be unique. For a hands on example please see `honeyViewSheet`/`honeyViewFullScreenCover` or `fruitsViewSheet(dependency: String)`/`fruitsViewFullScreenCoverFromHoneyView(dependency: String)` in the [Demo project](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter). These last ones use dependency injection.
 
