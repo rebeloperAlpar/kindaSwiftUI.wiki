@@ -476,3 +476,5 @@ struct CroissantView: View {
     }
 }
 ```
+
+> For a more comprehensive deep link take a look at the [CakeView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/CakeView.swift) from the demo project.
