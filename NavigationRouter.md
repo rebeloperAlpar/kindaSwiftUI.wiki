@@ -445,3 +445,34 @@ router.pop(.toNearestRootWith(style: .oneByOne))
 
 Of course `pop` is safe. If you provide it with a crazy value it will fall gracefully popping to whatever seems reasonable. See some invalid or out of range pops in the [KiwiView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/KiwiView.swift) of the demo project.
 
+## Deep linking
+
+Yes, deep linking is one of the cornerstone features of `NavigationRouter`. Let's trigger a deep link when the `CroissantView` appears for the very first time. While you can use the `synchronous` version of the calls with their completion handlers I prefer the `async` versions here.
+
+```
+struct CroissantView: View {
+    
+    ...
+
+    @State private var didPresentDeepLink = false
+    
+    var body: some View {
+        List {
+            ...
+        }
+        .navigationTitle("🥐")
+        .onAppear {
+            deepLink()
+        }
+    }
+    
+    func deepLink() {
+        guard !didPresentDeepLink else { return }
+        Task {
+            await router.push(.pizza)
+            await router.push(.fruit(dependency: "🍉"))
+            didPresentDeepLink.toggle()
+        }
+    }
+}
+```
