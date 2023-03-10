@@ -489,10 +489,33 @@ The `TabRouterStack` uses a `TabView` under the hood. The `CustomTabRouterStack`
 
 `TabRouterStack` is available only in iOS and watchOS because `TabView` is available only on these platforms.
 
-This tab view will look exactly the same as a `TabView` would. So let's create one.
+The `TabRouterStack` looks exactly the same as a `TabView`. So let's create one.
 
-First in `NavigationRouterSetup` create an `enum` called `Tab` (or anything that you fancy) and make it adhere to the `RouterTab` protocol.
+First in `NavigationRouterSetup` create an `enum` called `Tab` (or named anything that you fancy) and make it adhere to the `RouterTab` protocol.
 
-
+```
+#if os(iOS) || os(watchOS)
+public enum Tab: RouterTab {
+    
+    case item(systemImage: String, title: String)
+    
+    public var body: some View {
+        switch self {
+        case .item(let systemImage, let title):
+            tabItem(systemImage: systemImage, title: title)
+        }
+    }
+    
+    @ViewBuilder
+    func tabItem(systemImage: String, title: String) -> some View {
+        Image(systemName: systemImage)
+            .imageScale(.large)
+#if !os(watchOS)
+        Text(title).bold()
+#endif
+    }
+}
+#endif
+```
 
 ## CustomTabRouterStack
