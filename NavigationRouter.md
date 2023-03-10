@@ -12,7 +12,7 @@ With NavigationRouter your destinations live in one single place: an `enum`.
 ## Setup the `Destination` enum
 The very first thing you want to do is create an enum with all the destination views you can think of. Don't worry if you don't add all right now. This enum can be easily expanded.
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -24,7 +24,7 @@ enum Destination {
 
 If you need some dependency injected into your view you can add a `dependency` property to your `case`
 
-```
+```swift
 enum Destination {
     case croissant
     case pizza
@@ -35,7 +35,7 @@ enum Destination {
 
 Nice! Next add a `case` that is required by `NavigationRouter`: the `defaultView`
 
-```
+```swift
 enum Destination {
 
     case defaultView
@@ -51,7 +51,7 @@ enum Destination {
 
 In order to navigate smoothly to your destination cases your enum must adhere to the `RouterDestination` protocol
 
-```
+```swift
 enum Destination: RouterDestination {
     ...
 }
@@ -63,7 +63,7 @@ Surely an error will pop up. Let's fix this!
 
 First add a property called `modalValue` and go through all the cases returning a `ModalValue`. For the indices add an `Int`. Feel free to start from 0 and count. **Each case must have a unique index.** 
 
-```
+```swift
 enum Destination: RouterDestination {
     ...
     
@@ -86,7 +86,7 @@ enum Destination: RouterDestination {
 
 Next you want to add the corresponding `init` for the `modalValue`. For each index set `self` for the corresponding destination. 
 
-```
+```swift
 enum Destination: RouterDestination {
     ...
 
@@ -109,7 +109,7 @@ enum Destination: RouterDestination {
 
 Finally it's time to add your `View`s to the cases you set up as the first step.
 
-```
+```swift
 enum Destination: RouterDestination {
     ...
     
@@ -135,7 +135,7 @@ enum Destination: RouterDestination {
 
 Your file should look like this:
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -188,7 +188,7 @@ After you create your `Destination` enum you want to create a `RouterStack`. The
 
 > The `<Destination>` is the `enum` you set up and you need to provide it in order for `NavigationRouter` to know your destinations.
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -209,7 +209,7 @@ Using the `router` we can do all sorts of navigation actions: `push`, `present` 
 
 Let's say we want to push the `PizzaView` when we tap on a button inside the `CroissantView`. Simply use `router.push(.pizza)`
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -236,13 +236,13 @@ struct CroissantView: View {
 
 Popping the currently presented view is as simple as
 
-```
+```swift
 router.pop()
 ```
 
 The `PizzaView` and `FruitView` should look like this now.
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -261,7 +261,7 @@ struct PizzaView: View {
 }
 ```
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -287,7 +287,7 @@ struct FruitView: View {
 Presenting a sheet is a two step process:
 1. You set up your sheet
 
-```
+```swift
 Button("Present 🍕") {
     
 }
@@ -300,7 +300,7 @@ Button("Present 🍕") {
 
 2. You present your sheet
 
-```
+```swift
 router.present(.pizza)
 ```
 
@@ -309,7 +309,7 @@ router.present(.pizza)
 Presenting a sheet is a two step process:
 1. You set up your full screen cover
 
-```
+```swift
 Button("Present 🍕") {
     
 }
@@ -322,7 +322,7 @@ Button("Present 🍕") {
 
 2. You present your sheet
 
-```
+```swift
 router.present(.pizza)
 ```
 
@@ -335,7 +335,7 @@ You saw previously how easy it is to use dependency injection when [pushing a vi
 First we need to set up a class that adheres to the `RouterModalDependencyLinker` protocol. Let's put it in the `NavigationRouterSetup` file and call it `ModalDependencyLinker`.
 Inside let's add a `@Published` variable that will hold our dependency when presenting the `FruitView`.
 
-```
+```swift
 class ModalDependencyLinker: RouterModalDependencyLinker {
     @Published var fruitViewDependency = ""
 }
@@ -343,7 +343,7 @@ class ModalDependencyLinker: RouterModalDependencyLinker {
 
 Next set it up as an environment object inside the `ContentView`
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -360,7 +360,7 @@ struct ContentView: View {
 
 Finally link it all up in the `CroissantView`.
 
-```
+```swift
 struct CroissantView: View {
     
     ...
@@ -393,31 +393,31 @@ One of the strengths of `NavigationRouter` is its ability to `pop` in many diffe
 
 ### Pop one view
 
-```
+```swift
 router.pop()
 ```
 
 ### Pop the last `n` views
 
-```
+```swift
 router.pop(.the(last: 2))
 ```
 
 ### Pop to a specific index
 
-```
+```swift
 router.pop(.to(index: 1))
 ```
 
 ### Pop to root
 
-```
+```swift
 router.pop(.toRoot)
 ```
 
 ### Pop to root nearest root
 
-```
+```swift
 router.pop(.toNearestRoot)
 ```
 
@@ -427,19 +427,19 @@ router.pop(.toNearestRoot)
 
 All of the above will animate in the shortest route possible. But in some (rare) cases you might want to pop the views on bey one. We've got you covered. All the `pop` actions are available with the `.oneByOne` style. See the hands on example in the [PopcornView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/PopcornView.swift) of the demo project.
 
-```
+```swift
 router.pop(.theLastWith(style: .oneByOne, last: 2))
 ```
 
-```
+```swift
 router.pop(.toIndexWith(style: .oneByOne, index: 1))
 ```
 
-```
+```swift
 router.pop(.toRootWith(style: .oneByOne))
 ```
 
-```
+```swift
 router.pop(.toNearestRootWith(style: .oneByOne))
 ```
 
@@ -449,7 +449,7 @@ Of course `pop` is safe. If you provide it with a crazy value it will fall grace
 
 Yes, deep linking is one of the cornerstone features of `NavigationRouter`. Let's trigger a deep link when the `CroissantView` appears for the very first time. While you can use the `synchronous` version of the calls with their completion handlers I prefer the `async` versions here.
 
-```
+```swift
 struct CroissantView: View {
     
     ...
@@ -493,7 +493,7 @@ The `TabRouterStack` looks exactly the same as a `TabView`. So let's create one.
 
 First in `NavigationRouterSetup` create an `enum` called `Tab` (or named anything that you fancy) and make it adhere to the `RouterTab` protocol.
 
-```
+```swift
 #if os(iOS) || os(watchOS)
 public enum Tab: RouterTab {
     
@@ -520,7 +520,7 @@ public enum Tab: RouterTab {
 
 The second (and last) step is creating a `TabRouterStack`. Add this to your `ContentView`'s body:
 
-```
+```swift
 TabRouterStack<Destination, Tab>([
     .init(.croissant, tab: .item(systemImage: "1.circle", title: "Croissant")),
     .init(.pizza, tab: .item(systemImage: "2.circle", title: "Pizza"))
@@ -529,7 +529,7 @@ TabRouterStack<Destination, Tab>([
 
 Your `ContentView` should look like this:
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
@@ -555,7 +555,7 @@ You may choose to use a custom tab view. The steps are nearly the same as with s
 
 First create a `CustomTab` that adheres to the `RouterTab` protocol.
 
-```
+```swift
 #if os(iOS) || os(watchOS)
 public enum CustomTab: RouterTab {
     
@@ -591,7 +591,7 @@ public enum CustomTab: RouterTab {
 
 Next we need to create the `CustomUnselectedTab`. This will adhere to the `RouterUnselectedTab` protocol:
 
-```
+```swift
 #if os(iOS) || os(watchOS)
 public enum CustomUnselectedTab: RouterUnselectedTab {
     
@@ -622,7 +622,7 @@ public enum CustomUnselectedTab: RouterUnselectedTab {
 
 Finally, let's add the `CustomTabRouterStack` to the `ContentView`
 
-```
+```swift
 CustomTabRouterStack<Destination, CustomTab, CustomUnselectedTab>([
     .init(.croissant, tab: .item(systemImage: "1.circle.fill", title: "Croissant"), unselectedTab: .item(systemImage: "1.circle", title: "Croissant")),
     .init(.pizza, tab: .item(systemImage: "2.circle.fill", title: "Pizza"), unselectedTab: .item(systemImage: "2.circle", title: "Pizza"))
@@ -633,7 +633,7 @@ CustomTabRouterStack<Destination, CustomTab, CustomUnselectedTab>([
 
 Your `ContentView` should look like this:
 
-```
+```swift
 import SwiftUI
 import kindaSwiftUI
 
