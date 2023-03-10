@@ -330,4 +330,58 @@ router.present(.pizza)
 
 ## Present a modal with dependency
 
-You saw previously how easy it is to use dependency injection when pushing a view. When presenting a view with dependency injection requires a few extra steps.
+You saw previously how easy it is to use dependency injection when [pushing a view](https://github.com/rebeloperAlpar/kindaSwiftUI/wiki/NavigationRouter#push-a-view). Presenting a view with dependency injection requires a few extra steps.
+
+First we need to set up a class that adheres to the `RouterModalDependencyLinker` protocol. Let's put it in the `NavigationRouterSetup` file and call it `ModalDependencyLinker`.
+Inside let's add a `@Published` variable that will hold our dependency when presenting the `FruitView`.
+
+```
+class ModalDependencyLinker: RouterModalDependencyLinker {
+    @Published var fruitViewDependency = ""
+}
+```
+
+Next set it up as an environment object inside the `ContentView`
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct ContentView: View {
+    
+    @StateObject private var modalDependencyLinker = ModalDependencyLinker()
+    
+    var body: some View {
+        RouterStack<Destination>(root: .croissant)
+            .environmentObject(modalDependencyLinker)
+    }
+}
+```
+
+Finally link it all up in the `CroissantView`.
+
+```
+struct CroissantView: View {
+    
+    ...
+
+    @EnvironmentObject private var modalDependencyLinker: ModalDependencyLinker
+    
+    var body: some View {
+        List {
+            ...
+            
+            Button("Present 🍒") {
+                router.present(.fruit(dependency: "🍒"), dependencyLink: $modalDependencyLinker.fruitViewDependency)
+            }
+            .sheet(for: Destination.fruit(dependency: modalDependencyLinker.fruitViewDependency))
+            
+        }
+        .navigationTitle("🥐")
+        
+    }
+}
+```
+
+> For presenting a full screen cover use `.fullScreenCover(for: Destination.fruit(dependency: modalDependencyLinker.fruitViewDependency))`
+
