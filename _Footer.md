@@ -1,0 +1,2 @@
+kindaSwiftUI is available for anyone to use, full-featured and all. The only caveat is that if you're using the trial license key kindaSwiftUI will sleep (not execute the desired command) from time to time. To keep it awake 24/7 please add your license key into the KindaSwiftUI-Info.plist file.
+Get your license key by joining [SwiftUI Nation](https://store.rebeloper.com/community)
