@@ -281,3 +281,25 @@ struct FruitView: View {
     }
 }
 ```
+
+## Present a sheet
+
+Presenting a sheet is a two step process:
+1. You set up your sheet
+
+```
+Button("Present 🍕") {
+    
+}
+.sheet(for: Destination.pizza, presentationDetents: [.medium, .large], presentationDragIndicatorVisibility: .visible) {
+    print("🍕 dismissed")
+}
+```
+
+> `presentationDetents`, `presentationDragIndicatorVisibility` and the `onDismiss` callback are optional
+
+1. You present your sheet
+
+```
+router.present(.pizza)
+```
