@@ -232,7 +232,7 @@ struct CroissantView: View {
 }
 ```
 
-## Pop a view
+## Pop one view
 
 Popping the currently presented view is as simple as
 
@@ -385,3 +385,48 @@ struct CroissantView: View {
 
 > For presenting a full screen cover use `.fullScreenCover(for: Destination.fruit(dependency: modalDependencyLinker.fruitViewDependency))`
 
+> For more check out the [ChocolateView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/ChocolateView.swift) from the demo project.
+
+## Pop views
+
+One of the strengths of `NavigationRouter` is its ability to `pop` in many different ways. All of the following work with or without modals being presented in the navigation chain 🤯
+
+### Pop one view
+
+```
+router.pop()
+```
+
+### Pop the last `n` views
+
+```
+router.pop(.the(last: 2))
+```
+
+### Pop to a specific index
+
+```
+router.pop(.to(index: 1))
+```
+
+### Pop to root
+
+```
+router.pop(.toRoot)
+```
+
+### Pop to root nearest root
+
+```
+router.pop(.toNearestRoot)
+```
+
+> This will pop to the root of your presented modal (if available) or to the stack root. good for popping only to the root of your sheet / full screen cover.
+
+### Pop one by one
+
+All of the above will animate in the shortest route possible. But in some (rare) cases you might want to pop the views on bey one. We've got you covered. All the `pop` actions are available with the `.oneByOne` style.
+
+```
+
+```
