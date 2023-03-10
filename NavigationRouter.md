@@ -1,6 +1,6 @@
 > First make sure that you have [kindaSwiftUI set up](https://github.com/rebeloperAlpar/kindaSwiftUI/wiki/Get-Started)
 
-This document explores how to use NavigationRouter.
+This document explores how to use `NavigationRouter`.
 If you want to jump right into the code you can find the [the demo project here](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter).
 
 ***
@@ -198,6 +198,8 @@ struct ContentView: View {
     }
 }
 ```
+
+***
 
 # How to navigate
 
@@ -478,6 +480,8 @@ struct CroissantView: View {
 ```
 
 > For a more comprehensive deep link take a look at the [CakeView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/CakeView.swift) from the demo project.
+
+***
 
 # Tab Views
 
