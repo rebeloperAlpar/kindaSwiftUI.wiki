@@ -425,8 +425,23 @@ router.pop(.toNearestRoot)
 
 ### Pop one by one
 
-All of the above will animate in the shortest route possible. But in some (rare) cases you might want to pop the views on bey one. We've got you covered. All the `pop` actions are available with the `.oneByOne` style.
+All of the above will animate in the shortest route possible. But in some (rare) cases you might want to pop the views on bey one. We've got you covered. All the `pop` actions are available with the `.oneByOne` style. See the hands on example in the [PopcornView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/PopcornView.swift) of the demo project.
 
+```
+router.pop(.theLastWith(style: .oneByOne, last: 2))
 ```
 
 ```
+router.pop(.toIndexWith(style: .oneByOne, index: 1))
+```
+
+```
+router.pop(.toRootWith(style: .oneByOne))
+```
+
+```
+router.pop(.toNearestRootWith(style: .oneByOne))
+```
+
+Of course `pop` is safe. If you provide it with a crazy value it will fall gracefully popping to whatever seems reasonable. See some invalid or out of range pops in the [KiwiView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/KiwiView.swift) of the demo project.
+
