@@ -478,3 +478,15 @@ struct CroissantView: View {
 ```
 
 > For a more comprehensive deep link take a look at the [CakeView](https://github.com/rebeloperAlpar/kindaSwiftUIDemo-NavigationRouter/blob/main/kindaSwiftUIDemo-NavigationRouter/Views/CakeView.swift) from the demo project.
+
+# Tab Views
+
+Many applications have tab views. In order to use tab views with `NavigationRouter` you must use either the `TabRouterStack` or `CustomTabRouterStack`.
+
+The `TabRouterStack` uses a `TabView` under the hood. The `CustomTabRouterStack` as the name implies is a full custom built tab view. Let's discover them.
+
+## TabRouterStack
+
+
+
+## CustomTabRouterStack
