@@ -481,11 +481,17 @@ struct CroissantView: View {
 
 # Tab Views
 
-Many applications have tab views. In order to use tab views with `NavigationRouter` you must use either the `TabRouterStack` or `CustomTabRouterStack`.
+Many applications have tab views. `NavigationRouter` will not work if you use it with the standard `TabView`. In order to use tab views with `NavigationRouter` you must use either the `TabRouterStack` or `CustomTabRouterStack`.
 
 The `TabRouterStack` uses a `TabView` under the hood. The `CustomTabRouterStack` as the name implies is a full custom built tab view. Let's discover them.
 
 ## TabRouterStack
+
+`TabRouterStack` is available only in iOS and watchOS because `TabView` is available only on these platforms.
+
+This tab view will look exactly the same as a `TabView` would. So let's create one.
+
+First in `NavigationRouterSetup` create an `enum` called `Tab` (or anything that you fancy) and make it adhere to the `RouterTab` protocol.
 
 
 
